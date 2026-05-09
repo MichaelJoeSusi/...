@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ARCHIVES</title>
+
+<style>
+
+body{
+    margin:0;
+    background:black;
+    color:white;
+    font-family:Arial, sans-serif;
+    overflow-x:hidden;
+    text-align:center;
+}
+
+.container{
+    padding:40px 20px;
+}
+
+.glitch{
+    font-size:50px;
+    margin-top:40px;
+    letter-spacing:6px;
+    animation:flicker 1.5s infinite;
+}
+
+.loading{
+    margin-top:20px;
+    color:#888;
+    font-size:18px;
+}
+
+.gallery{
+    margin-top:70px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:70px;
+}
+
+.memory{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1.5s;
+}
+
+.memory.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.memory img{
+    width:320px;
+    max-width:90%;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(255,255,255,0.15);
+}
+
+.caption{
+    margin-top:15px;
+    color:#cfcfcf;
+    font-size:18px;
+    max-width:500px;
+    line-height:1.6;
+}
+
+button{
+    margin-top:80px;
+    padding:15px 40px;
+    border:none;
+    border-radius:40px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.final{
+    opacity:0;
+    transition:2s;
+    max-width:850px;
+    margin:120px auto;
+    line-height:2;
+    font-size:23px;
+    padding:20px;
+}
+
+.final.show{
+    opacity:1;
+}
+
+.final pre{
+    white-space:pre-wrap;
+    text-align:left;
+}
+
+.heart{
+    margin-top:30px;
+    font-size:55px;
+    animation:heartbeat 1s infinite;
+}
+
+@keyframes flicker{
+    0%{opacity:1;}
+    50%{opacity:0.6;}
+    100%{opacity:1;}
+}
+
+@keyframes heartbeat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="glitch">
+ARCHIVES
+</div>
+
+<div class="loading">
+Recovering hidden memories...
+</div>
+
+<div class="gallery">
+
+<div class="memory">
+    <img src="photo1.jpg">
+    <div class="caption">
+        Some memories quietly became unforgettable.
+    </div>
+</div>
+
+<div class="memory">
+    <img src="photo2.jpg">
+    <div class="caption">
+        I never expected simple moments to mean this much.
+    </div>
+</div>
+
+<div class="memory">
+    <img src="photo3.jpg">
+    <div class="caption">
+        Time moved fast when I was with you.
+    </div>
+</div>
+
+<div class="memory">
+    <img src="photo4.jpg">
+    <div class="caption">
+        Even ordinary days became special memories.
+    </div>
+</div>
+
+<div class="memory">
+    <img src="photo5.jpg">
+    <div class="caption">
+        Some smiles stay in your mind longer than expected.
+    </div>
+</div>
+
+<div class="memory">
+    <img src="photo6.jpg">
+    <div class="caption">
+        I didn’t realize we were creating memories I’d treasure forever.
+    </div>
+</div>
+
+<div class="memory">
+    <img src="photo7.jpg">
+    <div class="caption">
+        Certain moments still feel unreal when I look back at them.
+    </div>
+</div>
+
+<div class="memory">
+    <img src="photo8.jpg">
+    <div class="caption">
+        Thank you for making life feel lighter during difficult days.
+    </div>
+</div>
+
+<div class="memory">
+    <img src="photo9.jpg">
+    <div class="caption">
+        We probably didn’t know this would become one of our favorite memories.
+    </div>
+</div>
+
+<div class="memory">
+    <img src="photo10.jpg">
+    <div class="caption">
+        Some people become part of your life without realizing how important they are.
+    </div>
+</div>
+
+<div class="memory">
+    <img src="photo11.jpg">
+    <div class="caption">
+        There were so many moments I wished time would slow down.
+    </div>
+</div>
+
+<div class="memory">
+    <img src="photo12.jpg">
+    <div class="caption">
+        Even silence felt comfortable with you.
+    </div>
+</div>
+
+<div class="memory">
+    <img src="photo13.jpg">
+    <div class="caption">
+        Looking back now, I realize how much these moments meant to me.
+    </div>
+</div>
+
+<div class="memory">
+    <img src="photo14.jpg">
+    <div class="caption">
+        Some memories stay warm no matter how much time passes.
+    </div>
+</div>
+
+<div class="memory">
+    <video width="100%" controls>
+        <source src="VID1.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="caption">
+        Two years filled with moments I will always appreciate.
+    </div>
+</div>
+
+</div>
+
+<button onclick="revealMessage()">
+Decrypt Final Message
+</button>
+
+<div class="final" id="finalMessage">
+    <pre id="typedMessage"></pre>
+<div class="heart">❤️</div>
+
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="musika.mp3" type="audio/mp3">
+</audio>
+
+<audio id="typeSound">
+    <source src="type.mp3" type="audio/mp3">
+</audio>
+
+</div>
+
+<script>
+
+// =====================
+// 🎞️ MEMORY ANIMATION
+// =====================
+const memories = document.querySelectorAll('.memory');
+
+function showMemories(){
+    memories.forEach((memory, index)=>{
+        setTimeout(()=>{
+            memory.classList.add('show');
+        }, index * 1200);
+    });
+}
+
+showMemories();
+
+
+// =====================
+// ⌨️ TYPEWRITER
+// =====================
+function typeWriter(text, element, speed = 20, callback){
+
+    let i = 0;
+    element.textContent = "";
+
+    const sound = document.getElementById("typeSound");
+
+    function typing(){
+        if(i < text.length){
+            element.textContent += text[i];
+
+            // 🔊 play typing sound
+            if(sound){
+                sound.currentTime = 0;
+                sound.play().catch(() => {});
+            }
+
+            i++;
+            setTimeout(typing, speed);
+        } else {
+            if(callback) callback();
+        }
+    }
+
+    typing();
+}
+
+
+// =====================
+// 💌 MESSAGE
+// =====================
+const message = `22 days of no contact… and it will already be 23 days when your birthday comes.
+
+Even in silence, you still appear in my thoughts in the most random and quiet moments. It’s strange how someone can stay in your mind even without speaking a single word, like they never really left at all.
+
+Sometimes I wonder how something so quiet on the outside can feel so loud inside my thoughts.
+
+Thank you for the past 2 years.
+
+Thank you for every moment,
+every laugh that felt effortless,
+every silly conversation that turned into something I looked forward to,
+every late-night talk that I never wanted to end but always did anyway,
+every support you gave when I didn’t even know I needed it,
+every comfort you gave without saying much but still made everything feel okay,
+and every memory we created together that now stays with me even in silence.
+
+You became one of the most meaningful parts of my life in ways I never really knew how to explain.
+
+And now that things are quiet between us, I find myself remembering even the smallest moments…
+
+No matter where life takes us after this chapter,
+I will always carry gratitude for everything we shared.
+
+Not everything meaningful is meant to last forever,
+but that does not make it any less real.
+
+Some people don’t stay forever, but they leave something in you that stays even when everything changes.
+
+Because meeting you changed something in me that I can’t undo—and I don’t want to.
+
+I love you so much, Hon.
+
+Happy Birthday.
+
+I hope you find peace in your heart,
+smiles in your day,
+and reasons to be happy even in the smallest things.
+
+You deserve that and more. ❤️`;
+
+
+// =====================
+// 🚀 BUTTON CLICK
+// =====================
+function revealMessage(){
+
+    const messageBox = document.getElementById("typedMessage");
+    const finalBox = document.getElementById("finalMessage");
+
+    finalBox.classList.add("show");
+    messageBox.textContent = "";
+
+    typeWriter(message, messageBox, 20);
+
+    // 🎵 MUSIC (ONLY ON CLICK)
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.15; // 🔊 softer volume (0.0 - 1.0)
+    music.play().catch(err => {
+        console.log("Music blocked:", err);
+    });
+
+    // 📜 scroll to bottom
+    window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: 'smooth'
+    });
+    console.log("Decrypt button clicked");
+}
+
+</script>
+
+</body>
+</html>
