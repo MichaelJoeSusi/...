@@ -107,6 +107,25 @@ button:hover{
     animation:heartbeat 1s infinite;
 }
 
+.heart{
+    margin-top:30px;
+    font-size:55px;
+    transition:0.3s;
+}
+
+.heart.disabled{
+    pointer-events:none;
+    opacity:0.3;
+    filter: grayscale(100%);
+}
+
+.heart.enabled{
+    pointer-events:auto;
+    opacity:1;
+    cursor:pointer;
+    animation:heartbeat 1s infinite;
+}
+
 @keyframes flicker{
     0%{opacity:1;}
     50%{opacity:0.6;}
@@ -252,7 +271,12 @@ Decrypt Final Message
 
 <div class="final" id="finalMessage">
     <pre id="typedMessage"></pre>
-<div class="heart">❤️</div>
+
+<div class="heart disabled" id="heart" onclick="showHiddenMessage()">❤️</div>
+
+<div id="hiddenMessage" style="opacity:0; transition:1s; margin-top:20px; font-size:20px; color:#ffcccc;">
+    I’ll Still Keep Our Ring. I Love You And This Is Our Final Goodbye My Fiancee 😚🥰!
+</div>
 
 </div>
 
@@ -307,7 +331,10 @@ function typeWriter(text, element, speed = 20, callback){
             i++;
             setTimeout(typing, speed);
         } else {
-            if(callback) callback();
+            if(callback) callback(() => {
+                document.getElementById("heart").classList.remove("disabled");
+                document.getElementById("heart").classList.add("enabled");
+            });
         }
     }
 
@@ -370,7 +397,10 @@ function revealMessage(){
     finalBox.classList.add("show");
     messageBox.textContent = "";
 
-    typeWriter(message, messageBox, 20);
+    typeWriter(message, messageBox, 20, function(){
+        document.getElementById("heart").classList.remove("disabled");
+        document.getElementById("heart").classList.add("enabled");
+    });
 
     // 🎵 MUSIC (ONLY ON CLICK)
     const music = document.getElementById("bgMusic");
@@ -385,6 +415,17 @@ function revealMessage(){
         behavior: 'smooth'
     });
     console.log("Decrypt button clicked");
+}
+
+function showHiddenMessage(){
+    const msg = document.getElementById("hiddenMessage");
+
+    msg.style.opacity = 1;
+    msg.style.transform = "scale(1.1)";
+
+    setTimeout(()=>{
+        msg.style.transform = "scale(1)";
+    }, 300);
 }
 
 </script>
